@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DV JEWELRY | Luxury Collection</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #b18a55;
+    --dark: #29231d;
+    --cream: #faf7f1;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+header {
+    background: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #0000000c;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.cart-toggle {
+    background: var(--dark);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 310px;
+    padding: 65px 20px;
+    text-align: center;
+    background: linear-gradient(120deg, #e9ddc9, #faf7f1, #e5d3b9);
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 55px);
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #6e6255;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.hero a {
+    display: inline-block;
+    padding: 13px 28px;
+    background: var(--gold);
+    color: white;
+    text-decoration: none;
+    border-radius: 3px;
+}
+
+.container {
+    max-width: 1500px;
+    margin: auto;
+    padding: 40px 3%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 30px;
+    align-items: start;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px #00000008;
+    transition: .25s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px #00000013;
+}
+
+.product img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #eee5d8;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product h3 {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.category {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.add-btn {
+    width: 100%;
+    padding: 11px;
+    background: var(--dark);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: .2s;
+}
+
+.add-btn:hover {
+    background: var(--gold);
+}
+
+/* CART PANEL */
+
+.cart-panel {
+    position: sticky;
+    top: 100px;
+    background: white;
+    border-radius: 9px;
+    padding: 20px;
+    box-shadow: 0 4px 20px #0000000d;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.cart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 17px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-heading h2 {
+    font-family: Georgia, serif;
+}
+
+.cart-count {
+    background: var(--gold);
+    color: white;
+    border-radius: 50%;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    align-items: center;
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.cart-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-details h4 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.cart-details p {
+    font-size: 13px;
+    color: var(--gold);
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+}
+
+.quantity button {
+    border: none;
+    background: #f1ede7;
+    padding: 4px 9px;
+    cursor: pointer;
+}
+
+.remove-btn {
+    border: none;
+    background: none;
+    color: #b44;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.empty-cart {
+    text-align: center;
+    color: #999;
+    padding: 35px 5px;
+    font-size: 14px;
+}
+
+.cart-summary {
+    padding-top: 18px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.total {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    background: var(--gold);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border-radius: 4px;
+}
+
+.checkout-btn:hover {
+    background: var(--dark);
+}
+
+.checkout-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* CHECKOUT MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 300;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 10px;
+    position: relative;
+}
+
+.modal-content h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 20px;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 25px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.place-order {
+    width: 100%;
+    background: var(--dark);
+    color: white;
+    padding: 14px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: var(--dark);
+    color: white;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+.overlay {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    .container {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 15px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    header {
+        padding: 15px;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .container {
+        display: block;
+        padding: 25px 15px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product img {
+        height: 145px;
+    }
+
+    .product-info {
+        padding: 11px;
+    }
+
+    .product h3 {
+        font-size: 14px;
+    }
+
+    .price {
+        font-size: 15px;
+    }
+
+    .add-btn {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    /* CART SLIDES IN FROM RIGHT */
+
+    .cart-panel {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: min(90%, 370px);
+        height: 100vh;
+        max-height: 100vh;
+        z-index: 200;
+        border-radius: 0;
+        transition: right .3s ease;
+        padding: 20px;
+    }
+
+    .cart-panel.active {
+        right: 0;
+    }
+
+    .overlay.active {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: #0008;
+        z-index: 150;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DV JEWELRY</div>
+    <button class="cart-toggle" onclick="toggleCart()">
+        🛍 CART (<span id="headerCount">0</span>)
+    </button>
+</header>
+
+<section class="hero">
+    <h1>DV JEWELRY</h1>
+    <p>Elegance is the only beauty that never fades.</p>
+    <a href="#shop">EXPLORE COLLECTION</a>
+</section>
+
+<div class="container">
+
+    <main id="shop">
+        <h2 class="section-title">Our Jewelry Collection</h2>
+        <div class="products" id="products"></div>
+    </main>
+
+    <aside class="cart-panel" id="cartPanel">
+
+        <div class="cart-heading">
+            <h2>My Shopping Bag</h2>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+
+        <div id="cartItems">
+            <div class="empty-cart">
+                Your shopping bag is empty.<br><br>
+                Add your favorite jewelry!
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₱0.00</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>Calculated at checkout</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="total">₱0.00</span>
+            </div>
+
+            <button class="checkout-btn" id="checkoutBtn"
+                onclick="openCheckout()" disabled>
+                PROCEED TO CHECKOUT →
+            </button>
+        </div>
+
+    </aside>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+<!-- CHECKOUT FORM -->
+
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+
+        <button class="close" onclick="closeCheckout()">×</button>
+
+        <h2>Complete Your Order</h2>
+
+        <form id="checkoutForm">
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="customerName" required
+                    placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="customerEmail" required
+                    placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input type="tel" id="customerPhone" required
+                    placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-group">
+                <label>Delivery Address</label>
+                <textarea id="customerAddress" required
+                    placeholder="House number, street, barangay, city"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="paymentMethod" required>
+                    <option value="">Select payment method</option>
+                    <option>Cash on Delivery</option>
+                    <option>GCash (manual payment arrangement)</option>
+                    <option>Bank Transfer (manual payment arrangement)</option>
+                </select>
+            </div>
+
+            <div class="summary-row total">
+                <span>Order Total</span>
+                <span id="checkoutTotal">₱0.00</span>
+            </div>
+
+            <button type="submit" class="place-order">
+                PLACE ORDER
+            </button>
+
+        </form>
+    </div>
+</div>
+
+<footer>
+    <h3>DV JEWELRY</h3>
+    <p>Beauty • Elegance • Luxury</p>
+    <br>
+    © 2026 DV JEWELRY. All Rights Reserved.
+</footer>
+
+<script>
+
+// JEWELRY PRODUCTS
+
+const products = [
+    {id:1, name:"Golden Heart Necklace", category:"Necklace", price:450, image:"photo-1617038220319-276d3cfab638"},
+    {id:2, name:"Pearl Earrings", category:"Earrings", price:350, image:"photo-1535632066927-ab7c9ab60908"},
+    {id:3, name:"Luxury Gold Ring", category:"Rings", price:550, image:"photo-1605100804763-247f67b3557e"},
+    {id:4, name:"Elegant Bracelet", category:"Bracelet", price:400, image:"photo-1611591437281-460bfbe1220a"},
+    {id:5, name:"Diamond Necklace", category:"Necklace", price:850, image:"photo-1599643478518-a784e5dc4c8f"},
+    {id:6, name:"Silver Hoop Earrings", category:"Earrings", price:300, image:"photo-1611652022419-a9419f74343d"},
+    {id:7, name:"Classic Pearl Ring", category:"Rings", price:600, image:"photo-1603561596112-0a132b757442"},
+    {id:8, name:"Gold Chain Bracelet", category:"Bracelet", price:500, image:"photo-1573408301185-9146fe634ad0"},
+    {id:9, name:"Butterfly Necklace", category:"Necklace", price:480, image:"photo-1599643477877-530eb83abc8e"},
+    {id:10, name:"Rose Gold Earrings", category:"Earrings", price:390, image:"photo-1617038260897-41a1f14a8ca0"},
+    {id:11, name:"Minimalist Ring", category:"Rings", price:420, image:"photo-1605100804763-247f67b3557e"},
+    {id:12, name:"Charm Bracelet", category:"Bracelet", price:650, image:"photo-1611591437281-460bfbe1220a"},
+    {id:13, name:"Crystal Pendant", category:"Necklace", price:700, image:"photo-1611085583191-a3b181a88401"},
+    {id:14, name:"Star Earrings", category:"Earrings", price:320, image:"photo-1535632066927-ab7c9ab60908"},
+    {id:15, name:"Luxury Diamond Ring", category:"Rings", price:950, image:"photo-1603561596112-0a132b757442"},
+    {id:16, name:"Vintage Bracelet", category:"Bracelet", price:580, image:"photo-1573408301185-9146fe634ad0"},
+    {id:17, name:"Moon Necklace", category:"Necklace", price:520, image:"photo-1599643478518-a784e5dc4c8f"},
+    {id:18, name:"Floral Earrings", category:"Earrings", price:370, image:"photo-1611652022419-a9419f74343d"},
+    {id:19, name:"Silver Luxury Ring", category:"Rings", price:490, image:"photo-1605100804763-247f67b3557e"},
+    {id:20, name:"Golden Luxury Bracelet", category:"Bracelet", price:750, image:"photo-1611591437281-460bfbe1220a"}
+];
+
+let cart = [];
+
+// DISPLAY PRODUCTS
+
+function displayProducts() {
+    const container = document.getElementById("products");
+
+    container.innerHTML = products.map(product => `
+        <div class="product">
+            <img
+                src="https://images.unsplash.com/${product.image}?auto=format&fit=crop&w=600&q=80"
+                alt="${product.name}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/400x300/f0e8dc/8b704c?text=DV+JEWELRY'">
+
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <p class="category">${product.category}</p>
+                <p class="price">₱${product.price.toFixed(2)}</p>
+
+                <button class="add-btn"
+                    onclick="addToCart(${product.id})">
+                    + ADD TO CART
+                </button>
+            </div>
+        </div>
+    `).join("");
+}
+
+// ADD TO CART
+
+function addToCart(id) {
+    const product = products.find(p => p.id === id);
+    const existing = cart.find(item => item.id === id);
+
+    if(existing) {
+        existing.quantity++;
+    } else {
+        cart.push({...product, quantity:1});
+    }
+
+    updateCart();
+
+    if(window.innerWidth <= 650) {
+        document.getElementById("cartPanel").classList.add("active");
+        document.getElementById("overlay").classList.add("active");
+    }
+}
+
+// UPDATE CART
+
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+    const count = cart.reduce((sum,item) => sum + item.quantity, 0);
+
+    document.getElementById("cartCount").textContent = count;
+    document.getElementById("headerCount").textContent = count;
+
+    if(cart.length === 0) {
+        cartItems.innerHTML = `
+            <div class="empty-cart">
+                Your shopping bag is empty.<br><br>
+                Add your favorite jewelry!
+            </div>
+        `;
+    } else {
+        cartItems.innerHTML = cart.map(item => `
+            <div class="cart-item">
+
+                <img src="https://images.unsplash.com/${item.image}?auto=format&fit=crop&w=150&q=70"
+                    alt="${item.name}"
+                    onerror="this.src='https://placehold.co/100x100/f0e8dc/8b704c?text=Jewelry'">
+
+                <div class="cart-details">
+                    <h4>${item.name}</h4>
+                    <p>₱${(item.price * item.quantity).toFixed(2)}</p>
+
+                    <div class="quantity">
+                        <button onclick="changeQuantity(${item.id},-1)">−</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="changeQuantity(${item.id},1)">+</button>
+                    </div>
+                </div>
+
+                <button class="remove-btn"
+                    onclick="removeItem(${item.id})">
+                    Remove
+                </button>
+
+            </div>
+        `).join("");
+    }
+
+    const subtotal = cart.reduce(
+        (sum,item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("subtotal").textContent =
+        "₱" + subtotal.toFixed(2);
+
+    document.getElementById("total").textContent =
+        "₱" + subtotal.toFixed(2);
+
+    document.getElementById("checkoutTotal").textContent =
+        "₱" + subtotal.toFixed(2);
+
+    document.getElementById("checkoutBtn").disabled =
+        cart.length === 0;
+}
+
+// CHANGE QUANTITY
+
+function changeQuantity(id, amount) {
+    const item = cart.find(p => p.id === id);
+
+    if(!item) return;
+
+    item.quantity += amount;
+
+    if(item.quantity <= 0) {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    updateCart();
+}
+
+// REMOVE ITEM
+
+function removeItem(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCart();
+}
+
+// MOBILE CART
+
+function toggleCart() {
+    document.getElementById("cartPanel").classList.toggle("active");
+    document.getElementById("overlay").classList.toggle("active");
+}
+
+// CHECKOUT
+
+function openCheckout() {
+    if(cart.length === 0) return;
+
+    document.getElementById("checkoutModal").style.display = "flex";
+    document.getElementById("checkoutTotal").textContent =
+        document.getElementById("total").textContent;
+}
+
+function closeCheckout() {
+    document.getElementById("checkoutModal").style.display = "none";
+}
+
+// PLACE ORDER
+
+document.getElementById("checkoutForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if(cart.length === 0) return;
+
+    const name = document.getElementById("customerName").value;
+    const email = document.getElementById("customerEmail").value;
+    const phone = document.getElementById("customerPhone").value;
+    const address = document.getElementById("customerAddress").value;
+    const payment = document.getElementById("paymentMethod").value;
+
+    const total = cart.reduce(
+        (sum,item) => sum + item.price * item.quantity, 0
+    );
+
+    let orderDetails = cart.map(item =>
+        `${item.name} x ${item.quantity} = ₱${(item.price * item.quantity).toFixed(2)}`
+    ).join("\n");
+
+    alert(
+        "THANK YOU FOR SHOPPING AT DV JEWELRY!\n\n" +
+        "Customer: " + name +
+        "\nEmail: " + email +
+        "\nPhone: " + phone +
+        "\nAddress: " + address +
+        "\nPayment: " + payment +
+        "\n\nORDER DETAILS:\n" + orderDetails +
+        "\n\nTOTAL: ₱" + total.toFixed(2) +
+        "\n\nYour order has been prepared in this demo."
+    );
+
+    cart = [];
+    updateCart();
+    document.getElementById("checkoutForm").reset();
+    closeCheckout();
+
+    document.getElementById("cartPanel").classList.remove("active");
+    document.getElementById("overlay").classList.remove("active");
+});
+
+// START WEBSITE
+
+displayProducts();
+updateCart();
+
+</script>
+
+</body>
+</html>
